@@ -1,0 +1,34 @@
+"""
+1. Multilevel inheritance -
+2. Method Resolution Order (MRO) - Search is done first in current class,
+then the search continues into parent classes in depth-first,
+left-right fashion without searching the same class twice
+"""
+class MoveCharacter:
+    def move_fwd(self):
+        print("Move forward 1 step")
+    def move_bwd(self):
+        print("Move backward 1 step")
+
+class JumpCharacter(MoveCharacter):
+    def jump_1level(self):
+        print("Jump character 1 level")
+
+    def jump_2level(self):
+        print("Jump character 2 level")
+
+class Pokemon(JumpCharacter):
+    def move_bwd(self):
+        print("Pokemon moving")
+    pass
+
+p = Pokemon()
+p.move_bwd()
+p.jump_1level()
+print(Pokemon.mro())
+
+class Micky(MoveCharacter, JumpCharacter):
+    pass
+m = Micky()
+m.move_fwd()
+m.move_bwd()

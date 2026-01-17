@@ -1,0 +1,13 @@
+cities = ["Delhi","Mumbai","Melbourne","Sydney","Kolkata"]
+print(cities)
+cities.insert(1,"Lucknow")
+cities.remove("Mumbai")
+print(cities)
+cities.pop(3)
+print(cities)
+print(cities.index("Lucknow"))
+print(cities)
+cities.sort()
+print(cities)
+cities.reverse()
+print(cities)
